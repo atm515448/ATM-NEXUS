@@ -1,0 +1,11 @@
+{
+  "name": "ATM Nexus",
+  "short_name": "ATM Nexus",
+  "description": "An intelligent digital workspace for learning, projects and collaboration.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#101b3d",
+  "icons": []
+}

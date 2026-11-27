@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b3d">
+  <meta name="description" content="ATM Nexus — an intelligent digital workspace for learning, projects and collaboration.">
+  <title>ATM Nexus</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="ATM Nexus home">
+        <span class="brand-mark">N</span><span><strong>ATM NEXUS</strong><small>One Intelligence. Unlimited Possibilities.</small></span>
+      </a>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home">⌂ <span data-i18n="home">Home</span></button>
+        <button class="nav-item" data-view="intelligence">✧ <span data-i18n="intelligence">Intelligence</span></button>
+        <button class="nav-item" data-view="projects">▣ <span data-i18n="projects">Projects</span></button>
+        <button class="nav-item" data-view="learn">▤ <span data-i18n="learn">Learn</span></button>
+        <button class="nav-item" data-view="network">◎ <span data-i18n="network">Network</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-pill"><span class="pulse"></span><span id="connectionText">Checking connection…</span></div>
+        <button class="nav-item" data-view="settings">⚙ <span data-i18n="settings">Settings</span></button>
+        <div class="creator">Created by <strong>Abdussalam Tahir Malumfashi</strong><br>ATM Digital Solutions &amp; Services</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">ATM NEXUS <span>/</span> <strong id="pageTitle">Home</strong></div>
+        <div class="top-actions">
+          <select id="languageSelect" aria-label="Language">
+            <option value="en">English</option><option value="ha">Hausa</option><option value="ar">العربية</option>
+          </select>
+          <button class="icon-button" id="themeButton" aria-label="Toggle theme">☾</button>
+          <div class="avatar" title="Guest profile">AT</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <section class="view active" id="view-home">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow">YOUR DIGITAL WORKSPACE</span>
+              <h1 data-i18n="welcome">Think bigger. Make it happen.</h1>
+              <p>Bring your questions, learning goals and projects into one organised workspace.</p>
+              <button class="primary-button" data-open-view="intelligence">Open Nexus Intelligence <span>→</span></button>
+            </div>
+            <div class="hero-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core">N<span>✦</span></div></div>
+          </div>
+          <div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Quick access</h2></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-open-view="intelligence"><span class="quick-icon violet">✧</span><strong>Nexus Intelligence</strong><small>Explore an idea or work through a problem.</small><b>Open workspace →</b></button>
+            <button class="quick-card" data-open-view="projects"><span class="quick-icon blue">▣</span><strong>My Projects</strong><small>Plan tasks and keep track of progress.</small><b>View projects →</b></button>
+            <button class="quick-card" data-open-view="learn"><span class="quick-icon green">▤</span><strong>Learning Space</strong><small>Set a learning goal and make a plan.</small><b>Start learning →</b></button>
+          </div>
+          <div class="notice"><span>ⓘ</span><p><strong>Prototype notice:</strong> This first version stores projects on this device. Live AI, accounts and global collaboration will be connected in later development stages.</p></div>
+        </section>
+
+        <section class="view" id="view-intelligence">
+          <div class="page-intro"><span class="eyebrow">NEXUS INTELLIGENCE</span><h1>Turn questions into next steps.</h1><p>Describe a goal or challenge. This prototype can help structure your thinking; live AI integration is not connected yet.</p></div>
+          <div class="assistant-layout">
+            <div class="chat-panel">
+              <div class="chat-header"><div class="assistant-badge">✧</div><div><strong>Nexus Assistant</strong><small><i class="status-dot"></i> Prototype mode</small></div></div>
+              <div class="chat-messages" id="chatMessages"><div class="message assistant-message">Hello! I'm the ATM Nexus prototype assistant. Tell me what you are trying to achieve, and I can help organise it into practical steps.</div></div>
+              <form id="chatForm" class="chat-form"><input id="chatInput" type="text" placeholder="Describe what you want to achieve…" autocomplete="off" required><button class="primary-button" type="submit">Send ↑</button></form>
+            </div>
+            <aside class="suggestions"><h3>Try asking</h3><button class="suggestion">Help me plan a learning website</button><button class="suggestion">Break my big goal into tasks</button><button class="suggestion">Create a simple project roadmap</button></aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-projects">
+          <div class="page-intro row-intro"><div><span class="eyebrow">NEXUS PROJECTS</span><h1>Make progress visible.</h1><p>Keep your plans and tasks organised on this device.</p></div><button class="primary-button" id="newProjectButton">＋ New project</button></div>
+          <form id="projectForm" class="project-form hidden"><input id="projectName" maxlength="70" placeholder="Project name" required><input id="projectDescription" maxlength="180" placeholder="Short description (optional)"><button class="primary-button">Save project</button><button type="button" class="secondary-button" id="cancelProject">Cancel</button></form>
+          <div class="project-grid" id="projectGrid"></div>
+          <div class="empty-state" id="emptyProjects"><div>▣</div><h3>Your project space is ready</h3><p>Create your first project to start tracking your ideas.</p><button class="secondary-button" id="emptyNewProject">Create a project</button></div>
+        </section>
+
+        <section class="view" id="view-learn">
+          <div class="page-intro"><span class="eyebrow">NEXUS LEARN</span><h1>Learning with direction.</h1><p>Start with a clear goal, then break it into manageable learning sessions.</p></div>
+          <div class="learning-card"><div class="learning-symbol">✧</div><div><h2>Build your learning plan</h2><p>Write a skill or subject you want to learn. Nexus will create a simple starter outline you can edit.</p><form id="learningForm" class="learning-form"><input id="learningGoal" placeholder="e.g. Learn Python programming" required><button class="primary-button">Create plan</button></form></div></div>
+          <div id="learningResult" class="learning-result hidden"></div>
+        </section>
+
+        <section class="view" id="view-network">
+          <div class="page-intro"><span class="eyebrow">NEXUS NETWORK</span><h1>Better work, together.</h1><p>The collaboration directory is planned for a future release.</p></div>
+          <div class="roadmap-card"><span class="large-icon">◎</span><h2>Global collaboration is on the roadmap</h2><p>Future versions will let individuals, educators and organisations create profiles, share verified knowledge and collaborate on projects. No public profiles or messaging are enabled in this prototype.</p><span class="tag">PLANNED FEATURE</span></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-intro"><span class="eyebrow">PREFERENCES</span><h1>Settings</h1><p>Adjust how the prototype looks and feels.</p></div>
+          <div class="settings-card"><div><strong>Appearance</strong><small>Switch between light and dark themes.</small></div><button class="secondary-button" id="settingsThemeButton">Toggle theme</button></div>
+          <div class="settings-card"><div><strong>Language</strong><small>Choose English, Hausa or Arabic interface labels.</small></div><select id="settingsLanguage"><option value="en">English</option><option value="ha">Hausa</option><option value="ar">العربية</option></select></div>
+          <div class="settings-card"><div><strong>Local data</strong><small>Remove projects saved in this browser on this device.</small></div><button class="danger-button" id="clearDataButton">Clear local projects</button></div>
+          <div class="settings-card"><div><strong>About ATM Nexus</strong><small>Version 1.0 prototype · ATM Digital Solutions &amp; Services</small></div><span class="tag">PROTOTYPE</span></div>
+        </section>
+      </section>
+      <footer>ATM NEXUS <span>•</span> An innovation project by ATM Digital Solutions &amp; Services</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
